@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevShop Presentation - Santhosh</title>
+    <style>
+        /* --- BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- PRESENTATION CONTAINER --- */
+        .presentation-container {
+            width: 960px;
+            height: 540px;
+            background-color: #ffffff;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- SLIDE STYLING --- */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- HEADER --- */
+        .slide-header {
+            background-color: #2c3e50;
+            padding: 15px 40px;
+            color: white;
+            display: flex;
+            align-items: center;
+            border-bottom: 4px solid #e74c3c;
+            min-height: 70px;
+        }
+
+        .slide-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .header-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        /* --- CONTENT AREA --- */
+        .slide-content {
+            flex: 1;
+            padding: 30px 50px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* --- TYPOGRAPHY & LISTS --- */
+        .bullet-list {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .bullet-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .icon {
+            margin-right: 15px;
+            font-size: 18px;
+            min-width: 20px;
+            text-align: center;
+            padding-top: 2px;
+        }
+
+        strong {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        /* --- SPECIAL SLIDES LAYOUTS --- */
+        
+        /* Title Slide */
+        .title-slide .slide-content {
+            text-align: center;
+            justify-content: center;
+        }
+        .title-slide h2 {
+            font-size: 42px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .title-slide .subtitle {
+            font-size: 20px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .title-slide .details {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+        }
+        .title-slide .dev-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 5px;
+        }
+
+        /* Diagram Styles */
+        .diagram-box {
+            border: 2px solid #2c3e50;
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .arrow-down {
+            text-align: center;
+            font-size: 24px;
+            color: #e74c3c;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        /* Project Structure Style */
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* ER & UML Grid */
+        .grid-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .uml-class {
+            border: 2px solid #333;
+            width: 45%;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            overflow: hidden;
+            font-size: 14px;
+        }
+        .uml-header {
+            background: #34495e;
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .uml-body {
+            padding: 10px;
+            background: #fff;
+        }
+
+        /* Issues Slide */
+        .issue-box {
+            background: #ffebee;
+            border-left: 5px solid #e74c3c;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .solution-box {
+            background: #e8f5e9;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(44, 62, 80, 0.8);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #e74c3c;
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* --- SPEAKER NOTES --- */
+        .notes-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 100;
+        }
+        
+        .speaker-notes {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #34495e;
+            color: #ecf0f1;
+            padding: 20px 40px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-in-out;
+            z-index: 90;
+        }
+
+        .speaker-notes.visible {
+            transform: translateY(0);
+        }
+
+        .notes-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #f39c12;
+        }
+
+        .notes-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .presentation-container {
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        
+        <!-- Speaker Notes Button -->
+        <button class="notes-toggle" onclick="toggleNotes()">🎤 Script</button>
+
+        <div class="slides-wrapper" id="slidesWrapper">
+            
+            <!-- SLIDE 1: Title -->
+            <div class="slide active title-slide">
+                <div class="slide-content">
+                    <h2>RevShop</h2>
+                    <div class="subtitle">Console-Based E-Commerce Application</div>
+                    <div class="dev-name">Developed By: Santhosh</div>
+                    <div class="details">
+                        <p><strong>Stack:</strong> Java, JDBC, MySQL</p>
+                        <p><strong>Architecture:</strong> Modular Layered Architecture</p>
+                        <p><strong>Type:</strong> Console-Based E-Commerce System</p>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">Today I am presenting RevShop, a console-based e-commerce application built using Java and JDBC with MySQL database. The system supports both buyers and sellers and follows a modular layered architecture.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: Problem Statement -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">🚩</span>
+                    <h1>Problem Statement</h1>
+                </div>
+                <div class="slide-content">
+                    <ul class="bullet-list">
+                        <li><span class="icon">🏢</span> Lack of structured digital platform for small-scale sellers</li>
+                        <li><span class="icon">📝</span> Manual inventory management</li>
+                        <li><span class="icon">🔍</span> No centralized product browsing system</li>
+                        <li><span class="icon">📦</span> No structured order tracking system</li>
+                        <li><span class="icon">🔒</span> Need for secure authentication and role-based access</li>
+                    </ul>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">Many small businesses manage inventory and sales manually. Buyers also lack a centralized structured system. So I designed RevShop to provide a secure and modular e-commerce solution.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: Application Overview -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">📱</span>
+                    <h1>Application Overview</h1>
+                </div>
+                <div class="slide-content">
+                    <ul class="bullet-list">
+                        <li><span class="icon">💻</span> <strong>Console-Based E-Commerce System</strong></li>
+                        <li><span class="icon">👥</span> <strong>Two Roles:</strong> Buyer & Seller</li>
+                        <li><span class="icon">⚙️</span> Java + JDBC + MySQL</li>
+                        <li><span class="icon">🔐</span> Role-based authentication</li>
+                        <li><span class="icon">🏗️</span> Modular layered architecture</li>
+                        <li><span class="icon">📈</span> Designed for future scalability</li>
+                    </ul>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">RevShop allows buyers to browse and purchase products while sellers manage inventory. The system uses JDBC for database connectivity and follows clean architecture principles.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: System Architecture -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">🏗️</span>
+                    <h1>System Architecture</h1>
+                </div>
+                <div class="slide-content">
+                    <div style="display: flex; justify-content: center; flex-direction: column; align-items: center; height: 100%;">
+                        <div class="diagram-box" style="width: 300px; background: #e3f2fd;">Presentation Layer<br><span style="font-size:12px;color:#555">Main.java</span></div>
+                        <div class="arrow-down">↓</div>
+                        <div class="diagram-box" style="width: 300px; background: #fff3e0;">Service Layer<br><span style="font-size:12px;color:#555">UserService, etc.</span></div>
+                        <div class="arrow-down">↓</div>
+                        <div class="diagram-box" style="width: 300px; background: #e8f5e9;">DAO Layer<br><span style="font-size:12px;color:#555">UserDAO, etc.</span></div>
+                        <div class="arrow-down">↓</div>
+                        <div class="diagram-box" style="width: 300px; background: #fce4ec;">Database Layer<br><span style="font-size:12px;color:#555">MySQL</span></div>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">The system follows a layered architecture separating presentation, business logic, data access, and database. This improves maintainability and scalability.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: Project Structure -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">📁</span>
+                    <h1>Project Structure</h1>
+                </div>
+                <div class="slide-content">
+                    <div style="display: flex; justify-content: center;">
+                        <div class="code-block">
+com.revshop
+ ├── dao
+ ├── model
+ ├── service
+ ├── util
+ └── Main.java
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">The project is divided into packages like DAO, Model, Service, and Util to maintain modularity and separation of concerns.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: ER Diagram -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">🗄️</span>
+                    <h1>Database Design (ER Diagram)</h1>
+                </div>
+                <div class="slide-content">
+                    <div style="display: flex; gap: 40px;">
+                        <div style="flex: 1;">
+                            <h3 style="color:#2c3e50; margin-bottom:10px; border-bottom:2px solid #e74c3c; padding-bottom:5px;">Entities</h3>
+                            <ul class="bullet-list">
+                                <li><span class="icon">👤</span> User</li>
+                                <li><span class="icon">📦</span> Product</li>
+                                <li><span class="icon">🛒</span> Order</li>
+                                <li><span class="icon">🛍️</span> Cart</li>
+                                <li><span class="icon">⭐</span> Review</li>
+                            </ul>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="color:#2c3e50; margin-bottom:10px; border-bottom:2px solid #e74c3c; padding-bottom:5px;">Relationships</h3>
+                            <ul class="bullet-list" style="font-size: 15px;">
+                                <li>User (1) → (M) Product</li>
+                                <li>User (1) → (M) Orders</li>
+                                <li>Order (1) → (M) Products</li>
+                                <li>User (1) → (M) Reviews</li>
+                                <li>Product (1) → (M) Reviews</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">The ER diagram shows relationships between users, products, orders, and reviews. Sellers add products, buyers place orders, and users can review products.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: UML Class Diagram -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">📐</span>
+                    <h1>UML Class Diagram</h1>
+                </div>
+                <div class="slide-content">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div class="uml-class">
+                            <div class="uml-header">User</div>
+                            <div class="uml-body">
+                                - userId<br>
+                                - name<br>
+                                - email<br>
+                                - password<br>
+                                - role
+                            </div>
+                        </div>
+                        <div style="margin-top: 30px; text-align: center;">
+                            <div style="font-weight:bold; color:#e74c3c;">Service Layer</div>
+                            <div style="font-size:20px;">→</div>
+                            <div style="font-size:12px; color:#555;">UserService<br>ProductService</div>
+                        </div>
+                        <div style="margin-top: 30px; text-align: center;">
+                            <div style="font-weight:bold; color:#e74c3c;">DAO Layer</div>
+                            <div style="font-size:20px;">→</div>
+                            <div style="font-size:12px; color:#555;">UserDAO<br>ProductDAO</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; text-align: center; font-size: 14px; color: #7f8c8d;">
+                        Classes: User, Product, Order, Cart, Review, Services, DAOs
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">The UML diagram represents object-oriented design. Service classes handle business logic and interact with DAO classes for database operations.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: Buyer Features -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">🛒</span>
+                    <h1>Buyer Functionalities</h1>
+                </div>
+                <div class="slide-content">
+                    <ul class="bullet-list">
+                        <li><span class="icon">🔐</span> Register & Login</li>
+                        <li><span class="icon">👀</span> Browse Products</li>
+                        <li><span class="icon">➕</span> Add to Cart</li>
+                        <li><span class="icon">💳</span> Place Orders & Simulated Payment</li>
+                        <li><span class="icon">📜</span> View Order History</li>
+                        <li><span class="icon">✍️</span> Add Reviews</li>
+                    </ul>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">Buyers can browse products, manage cart, place orders, and review products.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: Seller Features -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">💼</span>
+                    <h1>Seller Functionalities</h1>
+                </div>
+                <div class="slide-content">
+                    <ul class="bullet-list">
+                        <li><span class="icon">📝</span> Register as Seller</li>
+                        <li><span class="icon">➕</span> Add Products</li>
+                        <li><span class="icon">✏️</span> Update / Delete Products</li>
+                        <li><span class="icon">👀</span> View Orders</li>
+                        <li><span class="icon">📊</span> Monitor Stock & Inventory Alerts</li>
+                        <li><span class="icon">💰</span> Set MRP & Discount</li>
+                    </ul>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">Sellers manage product inventory, pricing, and view customer orders.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: Technical Concepts -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">⚙️</span>
+                    <h1>Technical Implementation</h1>
+                </div>
+                <div class="slide-content">
+                    <ul class="bullet-list">
+                        <li><span class="icon">🔗</span> JDBC Connectivity & PreparedStatement</li>
+                        <li><span class="icon">🔑</span> Auto-generated Keys Handling</li>
+                        <li><span class="icon">⚠️</span> Exception Handling</li>
+                        <li><span class="icon">📝</span> Logging using Log4j</li>
+                        <li><span class="icon">🧩</span> Modular Design Pattern</li>
+                        <li><span class="icon">🛡️</span> Input Validation & Stock Validation Logic</li>
+                    </ul>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">I used PreparedStatement to prevent SQL injection and handled generated keys properly. Logging is implemented using Log4j for tracking system activity.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: Issues Faced -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">🐛</span>
+                    <h1>Challenges & Solutions</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="issue-box">
+                        <strong>1️⃣ Problem:</strong> Product ID Showing 0<br>
+                        <span style="font-size:14px; color:#555;">Cause: product_id not mapped from ResultSet</span>
+                    </div>
+                    <div class="solution-box">
+                        <strong>✅ Solution:</strong> Added product_id in constructor mapping
+                    </div>
+                    
+                    <div class="issue-box">
+                        <strong>2️⃣ Problem:</strong> Negative Stock Issue<br>
+                        <span style="font-size:14px; color:#555;">Cause: Stock updated without validation</span>
+                    </div>
+                    <div class="solution-box">
+                        <strong>✅ Solution:</strong> Used condition <code>stock >= quantity</code> in update query
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">During development, I faced issues like product ID not displaying correctly and stock going negative. I resolved them by properly mapping generated keys and adding stock validation conditions.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 12: Future Enhancements -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">🚀</span>
+                    <h1>Future Enhancements</h1>
+                </div>
+                <div class="slide-content">
+                    <ul class="bullet-list">
+                        <li><span class="icon">🌐</span> Convert to Web Application (Spring Boot)</li>
+                        <li><span class="icon">🔌</span> REST APIs & Microservices Architecture</li>
+                        <li><span class="icon">💳</span> Payment Gateway Integration</li>
+                        <li><span class="icon">🎫</span> JWT Authentication</li>
+                        <li><span class="icon">🖥️</span> Admin Dashboard</li>
+                        <li><span class="icon">☁️</span> Cloud Deployment</li>
+                    </ul>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">In future, this console application can be extended to a full-scale web application using Spring Boot and microservices.</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 13: Conclusion -->
+            <div class="slide">
+                <div class="slide-header">
+                    <span class="header-icon">🎯</span>
+                    <h1>Conclusion</h1>
+                </div>
+                <div class="slide-content">
+                    <ul class="bullet-list">
+                        <li><span class="icon">🔒</span> Secure role-based system</li>
+                        <li><span class="icon">🏗️</span> Modular architecture</li>
+                        <li><span class="icon">📈</span> Scalable design</li>
+                        <li><span class="icon">🗄️</span> Database-driven implementation</li>
+                        <li><span class="icon">✅</span> Industry-standard coding practices</li>
+                    </ul>
+                    <div style="margin-top: 30px; text-align: center; font-weight: bold; color: #2c3e50; font-size: 18px;">
+                        Thank You!
+                    </div>
+                </div>
+                <div class="speaker-notes">
+                    <div class="notes-title">Speaker Script</div>
+                    <div class="notes-text">RevShop demonstrates structured software development using layered architecture and database integration, making it scalable and production-ready.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">13</span>
+        </div>
+
+        <div class="nav-controls">
+            <button class="nav-btn" onclick="changeSlide(-1)">❮ Prev</button>
+            <button class="nav-btn" onclick="changeSlide(1)">Next ❯</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const notesPanel = document.querySelector('.speaker-notes'); // Get the currently visible notes panel
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                // Hide all notes
+                const note = slide.querySelector('.speaker-notes');
+                if(note) note.classList.remove('visible');
+            });
+
+            slides[currentIndex].classList.add('active');
+            document.getElementById('currentSlide').innerText = currentIndex + 1;
+
+            // If notes toggle is globally 'on', show the current slide's notes
+            // (Simple implementation: script button toggles visibility for current slide)
+        }
+
+        function changeSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex >= totalSlides) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = totalSlides - 1;
+            updateSlide();
+        }
+
+        function toggleNotes() {
+            const activeSlide = document.querySelector('.slide.active');
+            const note = activeSlide.querySelector('.speaker-notes');
+            if (note) {
+                note.classList.toggle('visible');
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'n') { // Press 'N' to toggle notes
+                toggleNotes();
+            }
+        });
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>
